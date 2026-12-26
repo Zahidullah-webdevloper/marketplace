@@ -1,0 +1,14 @@
+{% extends 'marketplace/base.html' %}{% block title %}Request withdrawal — Pak Bazer{% endblock %}{% block content %}
+<section class="container narrow-section">
+    <div class="form-panel"><a class="back-link" href="{% url 'dashboard' %}">← Back to dashboard</a>
+        <h1>Request a withdrawal</h1>
+        <p class="text-secondary">Choose JazzCash, Easypaisa, or a bank account. This records a request for admin
+            review; money is not transferred automatically.</p>
+        <div class="integration-note mb-4">Payment-provider payouts must be configured with merchant credentials before
+            they can be processed automatically.</div>
+        <form method="post">{% csrf_token %}{% for field in form %}<div class="mb-3"><label class="form-label"
+                    for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}
+                <div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}<button
+                class="btn btn-brand">Send withdrawal request</button></form>
+    </div>
+</section>{% endblock %}

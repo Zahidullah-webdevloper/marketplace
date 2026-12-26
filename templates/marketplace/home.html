@@ -1,0 +1,79 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Pak Bazer — Shop local, shop easy{% endblock %}
+{% block content %}
+<section class="hero-wrap">
+    <div class="container hero-content">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7"><span class="eyebrow"><span class="live-dot"></span> YOUR MARKETPLACE,
+                    REIMAGINED</span>
+                <h1>Good finds.<br><span>Closer to home.</span></h1>
+                <p class="hero-copy">Discover the shops and products you love, all in one place. Or open your own shop
+                    and meet customers across Pakistan.</p>
+                <div class="d-flex flex-wrap gap-3"><a class="btn btn-brand btn-lg" href="#discover">Explore products
+                        <span aria-hidden="true">→</span></a><a class="btn btn-outline-dark btn-lg"
+                        href="{% url 'signup' %}">Start selling</a></div>
+                <div class="hero-proof">
+                    <div class="avatar-stack"><i>P</i><i>B</i><i>+</i></div><span>Built for local businesses and
+                        everyday shoppers</span>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-card">
+                    <div class="hero-card-top"><span>POPULAR THIS WEEK</span><span class="pill-green">Local pick</span>
+                    </div>
+                    <div class="hero-art">
+                        <div class="sun"></div>
+                        <div class="plant plant-one">✳</div>
+                        <div class="plant plant-two">✽</div>
+                        <div class="product-bag">✺</div>
+                        <div class="art-tag">Made<br>with care</div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            <h3>Thoughtful finds</h3>
+                            <p>From shops around you</p>
+                        </div><span class="round-arrow">↗</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="container section-space" id="discover">
+    <div class="section-heading">
+        <div><span class="eyebrow">THE MARKETPLACE</span>
+            <h2>Find your next favorite</h2>
+            <p>Handpicked from independent shops.</p>
+        </div><span class="muted-count">{{ products|length }} featured</span>
+    </div>
+    <div class="row g-4">{% for product in products %}<div class="col-6 col-lg-3">
+            <article class="product-card"><a class="product-image" href="{% url 'product_detail' product.pk %}">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.title }}">{% else %}<div class="image-placeholder"><span>✦</span></div>{% endif %}{% if product.discount_percent %}<span class="discount-badge">-{{ product.discount_percent|floatformat:0 }}%</span>{% endif %}</a>
+                <div class="product-info"><a class="shop-link" href="{% url 'shop_detail' product.shop.slug %}">{{
+                        product.shop.name }}</a>
+                    <h3><a href="{% url 'product_detail' product.pk %}">{{ product.title }}</a></h3>
+                    <div class="price-line"><strong>PKR {{ product.sale_price }}</strong>{% if product.discount_percent %}<del>PKR {{ product.price }}</del>{% endif %}</div>
+                </div>
+            </article>
+        </div>{% empty %}<div class="col-12">
+            <div class="empty-state"><span>✦</span>
+                <h3>Your marketplace is just getting started</h3>
+                <p>Be the first shopkeeper to list something special.</p><a class="btn btn-brand"
+                    href="{% url 'signup' %}">Open your shop</a>
+            </div>
+        </div>{% endfor %}</div>
+</section>
+<section class="container section-space pt-0">
+    <div class="seller-cta">
+        <div><span class="eyebrow">SELL ON PAK BAZER</span>
+            <h2>Your shop deserves<br>a bigger stage.</h2>
+            <p>List products, manage orders, and keep your business moving from one simple dashboard.</p><a
+                class="btn btn-light btn-lg" href="{% url 'signup' %}">Create your shop <span
+                    aria-hidden="true">→</span></a>
+        </div>
+        <div class="seller-deco">
+            <div class="deco-circle">P</div>
+            <div class="deco-note">Your business,<br>your way.</div>
+        </div>
+    </div>
+</section>
+{% endblock %}

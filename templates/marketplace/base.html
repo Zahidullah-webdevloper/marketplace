@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Pak Bazer — Pakistan's neighborhood marketplace{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="{% static 'css/site.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+        <div class="container py-2"><a class="navbar-brand brand" href="{% url 'home' %}"><span
+                    class="brand-mark">P</span> Pak <span>Bazer</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <form class="search-box mx-lg-auto my-3 my-lg-0" action="{% url 'home' %}" method="get">
+                    <span>⌕</span><input name="q" class="form-control" placeholder="Search products and shops"
+                        aria-label="Search"></form>
+                <div class="navbar-nav align-items-lg-center gap-lg-2">
+                    {% if user.is_authenticated %}<a class="nav-link" href="{% url 'dashboard' %}">My dashboard</a>
+                    {% if user.is_staff %}<a class="nav-link" href="{% url 'admin:index' %}">Admin panel</a>{% endif %}
+                    <form method="post" action="{% url 'logout' %}" class="d-inline">{% csrf_token %}<button
+                            class="btn btn-link nav-link">Log out</button></form>
+                    {% else %}<a class="nav-link" href="{% url 'login' %}">Log in</a><a
+                        class="btn btn-brand btn-sm px-3" href="{% url 'signup' %}">Get started</a>{% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <div class="container message-stack">{% for message in messages %}<div
+                class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">{{
+                message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>{% endfor %}</div>
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container d-flex flex-column flex-md-row justify-content-between gap-2"><span>© {% now "Y" %} Pak
+                Bazer</span><span>Local shops. Easy shopping. Made for Pakistan.</span></div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/site.js' %}"></script>
+</body>
+
+</html>

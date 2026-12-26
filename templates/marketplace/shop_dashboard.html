@@ -1,0 +1,121 @@
+{% extends 'marketplace/base.html' %}{% block title %}{{ shop.name }} dashboard — Pak Bazer{% endblock %}{% block content %}<section class="container section-space">
+    <div class="dashboard-heading">
+        <div><span class="eyebrow">SHOPKEEPER WORKSPACE</span>
+            <h1>{{ shop.name }}</h1>
+            <p>Your shop, products, orders, and payouts at a glance.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap"><a class="btn btn-outline-dark" href="{% url 'shop_profile' %}">Shop
+                settings</a><a class="btn btn-brand" href="{% url 'product_create' %}">＋ Add product</a></div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="stat-card"><span>Products</span><strong>{{ stats.products }}</strong><small>In your
+                    catalog</small></div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="stat-card"><span>Orders</span><strong>{{ stats.orders }}</strong><small>All time</small></div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="stat-card"><span>Needs attention</span><strong>{{ stats.pending }}</strong><small>Pending
+                    orders</small></div>
+        </div>
+        <div class="col-6 col-xl-3">
+                <div class="stat-card"><span>Order value</span><strong class="stat-currency">PKR {{ stats.sales }}</strong><small>Excludes cancelled</small></div>
+        </div>
+    </div>
+    <div class="table-panel mb-4">
+        <div class="panel-title">
+            <div>
+                <h2>Recent orders</h2>
+                <p>Update status as you fulfill each order.</p>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Placed</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+                <tbody>{% for order in orders %}<tr>
+                        <td><a class="table-action" href="{% url 'order_detail' order.pk %}">#{{ order.pk }}</a></td>
+                        <td>{{ order.customer.username }}</td>
+                        <td>{{ order.created_at|date:'M j' }}</td>
+                        <td>PKR {{ order.total }}</td>
+                        <td><span class="status-chip">{{ order.get_status_display }}</span></td>
+                        <td>
+                            <form method="post" action="{% url 'update_order_status' order.pk %}" class="d-flex gap-2">
+                                {% csrf_token %}<select class="form-select form-select-sm" name="status"
+                                    aria-label="New order status">
+                                    <option value="confirmed">Confirm</option>
+                                    <option value="shipped">Shipped</option>
+                                    <option value="completed">Complete</option>
+                                    <option value="cancelled">Cancel</option>
+                                </select><button class="btn btn-sm btn-outline-success">Save</button></form>
+                        </td>
+                    </tr>{% empty %}<tr>
+                        <td colspan="6" class="empty-table">New orders will appear here.</td>
+                    </tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="table-panel">
+                <div class="panel-title">
+                    <div>
+                        <h2>Your products</h2>
+                        <p>Manage availability and product details.</p>
+                    </div><a class="table-action" href="{% url 'product_create' %}">Add product →</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Visibility</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>{% for product in products %}<tr>
+                                <td>{{ product.title }}</td>
+                                <td>PKR {{ product.sale_price }}</td>
+                                <td>{{ product.stock }}</td>
+                                <td>{% if product.is_active %}Active{% else %}Hidden{% endif %}</td>
+                                <td class="text-nowrap"><a class="table-action"
+                                        href="{% url 'product_edit' product.pk %}">Edit</a>
+                                    <form class="d-inline" method="post" action="{% url 'product_delete' product.pk %}"
+                                        data-confirm="Remove this product from the storefront?">{% csrf_token %}<button
+                                            class="btn btn-link btn-sm text-danger">Remove</button></form>
+                                </td>
+                            </tr>{% empty %}<tr>
+                                <td colspan="5" class="empty-table">Add your first product to get started.</td>
+                            </tr>{% endfor %}</tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="table-panel h-100">
+                <div class="panel-title">
+                    <div>
+                        <h2>Withdrawals</h2>
+                        <p>Request payouts via wallet or bank.</p>
+                    </div>
+                </div>
+                <div class="payout-body"><a class="btn btn-brand" href="{% url 'payout_request' %}">Request
+                        withdrawal</a>
+                    <div class="integration-note mt-3">Requests are reviewed by the admin. Automated transfer is not connected.</div>
+                    {% for payout in payouts %}<div class="payout-row"><span>PKR {{ payout.amount }} · {{ payout.get_provider_display }}</span><span class="status-chip">{{ payout.get_status_display }}</span></div>{% empty %}<p class="text-secondary small mt-3">No withdrawal requests yet.</p>{% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>{% endblock %}

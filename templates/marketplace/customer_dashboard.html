@@ -1,0 +1,41 @@
+{% extends 'marketplace/base.html' %}{% block title %}My orders — Pak Bazer{% endblock %}{% block content %}<section
+    class="container section-space">
+    <div class="dashboard-heading">
+        <div><span class="eyebrow">CUSTOMER SPACE</span>
+            <h1>Hi, {{ user.first_name|default:user.username }}.</h1>
+            <p>Your orders and updates in one place.</p>
+        </div><a class="btn btn-outline-dark" href="{% url 'home' %}">Continue shopping</a>
+    </div>
+    <div class="table-panel">
+        <div class="panel-title">
+            <div>
+                <h2>Order history</h2>
+                <p>Track all your marketplace orders.</p>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Shop</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>{% for order in orders %}<tr>
+                        <td>#{{ order.pk }}</td>
+                        <td>{{ order.shop.name }}</td>
+                        <td>{{ order.created_at|date:'M j, Y' }}</td>
+                        <td><span class="status-chip">{{ order.get_status_display }}</span></td>
+                        <td>PKR {{ order.total }}</td>
+                        <td><a class="table-action" href="{% url 'order_detail' order.pk %}">Details →</a></td>
+                    </tr>{% empty %}<tr>
+                        <td colspan="6" class="empty-table">No orders yet. Your next great find is waiting.</td>
+                    </tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </div>
+</section>{% endblock %}

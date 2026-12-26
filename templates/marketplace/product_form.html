@@ -1,0 +1,17 @@
+{% extends 'marketplace/base.html' %}{% block title %}{{ heading }} — Pak Bazer{% endblock %}{% block content %}<section
+    class="container narrow-section">
+    <div class="form-panel"><a class="back-link" href="{% url 'dashboard' %}">← Back to dashboard</a>
+        <h1>{{ heading }}</h1>
+        <p class="text-secondary">Add the details customers need to make a confident purchase.</p>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+                {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            {% endfor %}
+            <button class="btn btn-brand btn-lg">Save product</button>
+        </form>
+    </div>
+</section>{% endblock %}

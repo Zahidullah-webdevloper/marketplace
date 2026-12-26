@@ -1,0 +1,25 @@
+{% extends 'marketplace/base.html' %}{% block title %}{{ shop.name }} — Pak Bazer{% endblock %}{% block content %}
+<section class="shop-banner">
+    <div class="container"><span class="eyebrow">INDEPENDENT SHOP</span>
+        <h1>{{ shop.name }}</h1>
+        <p>{{ shop.description|default:'A local shop on Pak Bazer.' }}</p>
+    </div>
+</section>
+<section class="container section-space">
+    <div class="section-heading">
+        <div>
+            <h2>Shop products</h2>
+            <p>Items available from {{ shop.name }}.</p>
+        </div>
+    </div>
+    <div class="row g-4">{% for product in products %}<div class="col-6 col-lg-3">
+            <article class="product-card"><a class="product-image" href="{% url 'product_detail' product.pk %}">{% if
+                    product.image %}<img src="{{ product.image.url }}" alt="{{ product.title }}">{% else %}<div
+                        class="image-placeholder"><span>✦</span></div>{% endif %}</a>
+                <div class="product-info">
+                    <h3><a href="{% url 'product_detail' product.pk %}">{{ product.title }}</a></h3>
+                    <div class="price-line"><strong>PKR {{ product.sale_price }}</strong></div>
+                </div>
+            </article>
+        </div>{% empty %}<p>This shop has no active products yet.</p>{% endfor %}</div>
+</section>{% endblock %}

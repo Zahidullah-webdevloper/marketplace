@@ -1,0 +1,24 @@
+{% extends 'marketplace/base.html' %}{% block title %}{{ product.title }} — Pak Bazer{% endblock %}{% block content %}
+<section class="container section-space">
+    <div class="row g-5 align-items-start">
+        <div class="col-lg-6">
+            <div class="detail-image">{% if product.image %}<img src="{{ product.image.url }}"
+                    alt="{{ product.title }}">{% else %}<div class="image-placeholder detail-placeholder"><span>✦</span>
+                </div>{% endif %}</div>
+        </div>
+        <div class="col-lg-6 detail-content"><a class="shop-link" href="{% url 'shop_detail' product.shop.slug %}">{{
+                product.shop.name }} <span aria-hidden="true">↗</span></a>
+            <h1>{{ product.title }}</h1>
+            <div class="detail-price"><strong>PKR {{ product.sale_price }}</strong>{% if product.discount_percent %}<del>PKR {{ product.price }}</del><span class="discount-badge">Save {{ product.discount_percent|floatformat:0 }}%</span>{% endif %}</div>
+            <p class="detail-description">{{ product.description|linebreaksbr }}</p>
+            <p class="stock-note">{% if product.stock %}<span class="live-dot"></span>{{ product.stock }} available{% else %}<span class="text-danger">Currently out of stock</span>{% endif %}</p>
+            <form method="post" class="checkout-card">
+                {% csrf_token %}
+                <div class="mb-3"><label class="form-label" for="{{ form.quantity.id_for_label }}">Quantity</label>{{ form.quantity }}{% for error in form.quantity.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+                <div class="mb-3"><label class="form-label" for="{{ form.delivery_address.id_for_label }}">Delivery address</label>{{ form.delivery_address }}{% for error in form.delivery_address.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+                <div class="integration-note mb-3">Online payment is not connected yet. Your order is placed as pending; the shop will coordinate payment and delivery.</div>
+                <button class="btn btn-brand btn-lg w-100" {% if not product.stock %}disabled{% endif %}>Place order</button>
+            </form>
+        </div>
+    </div>
+</section>{% endblock %}
